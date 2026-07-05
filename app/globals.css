@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #f5f0e8;
+}
+
+@layer components {
+  /* ── Gold gradient text ── */
+  .gold-text {
+    background: linear-gradient(135deg, #d09a55 0%, #ad7535 50%, #7a4f1e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Ornament divider ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+  }
+  .ornament::before {
+    background: linear-gradient(90deg, transparent, #ad7535);
+  }
+  .ornament::after {
+    background: linear-gradient(90deg, #ad7535, transparent);
+  }
+  .ornament.center {
+    justify-content: center;
+  }
+
+  /* ── Gold border button ── */
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #ad7535;
+    color: #ad7535;
+    transition: color 0.3s ease;
+  }
+  .btn-gold::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ad7535;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: 0;
+  }
+  .btn-gold > * {
+    position: relative;
+    z-index: 1;
+  }
+  .btn-gold:hover {
+    color: #080808;
+  }
+  .btn-gold:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@layer utilities {
+  .room-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 64px rgba(173, 117, 53, 0.12);
+  }
+
+  .amenity-item {
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .amenity-item:hover {
+    border-color: rgba(173, 117, 53, 0.4);
+    background: rgba(173, 117, 53, 0.04);
+  }
+  .amenity-icon {
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+  .amenity-item:hover .amenity-icon {
+    color: #ad7535;
+    transform: scale(1.15);
+  }
+
+  .booking-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .booking-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(173, 117, 53, 0.15);
+    border-color: rgba(173, 117, 53, 0.5);
+  }
+}
+
+/* ── Booking form controls ── */
+@layer components {
+  .bp-input {
+    width: 100%;
+    background: #0c0c0c;
+    border: 1px solid rgba(173, 117, 53, 0.2);
+    color: #f5f0e8;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .bp-input::placeholder {
+    color: rgba(245, 240, 232, 0.35);
+  }
+  .bp-input:focus {
+    border-color: #ad7535;
+  }
+  /* Make native date picker icon visible on the dark theme */
+  .bp-input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(70%) sepia(40%) saturate(500%) hue-rotate(0deg);
+    cursor: pointer;
+  }
+
+  .bp-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #ad7535;
+    color: #080808;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.5rem;
+    transition: background 0.25s ease;
+  }
+  .bp-btn-primary:hover:not(:disabled) {
+    background: #d09a55;
+  }
+  .bp-btn-primary:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ── Scroll-reveal (replaces AOS) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Hero scroll indicator ── */
+@keyframes scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+.scroll-indicator {
+  animation: scroll-bounce 2.2s ease infinite;
+}
+
+/* ── WhatsApp pulse ── */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+.pulse-green {
+  animation: pulse-ring 2.2s infinite;
+}
+
+/* ── Swiper dots ── */
+.swiper-pagination-bullet-active {
+  background: #ad7535 !important;
+}
+.swiper-pagination-bullet {
+  background: rgba(173, 117, 53, 0.3) !important;
+}
